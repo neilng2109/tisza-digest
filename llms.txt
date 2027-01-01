@@ -6,7 +6,7 @@ Tisza Digest (tiszadigest.com) is a free, independent English-language monitor o
 
 - Aggregates news about Magyar Péter and Tisza Party from Hungarian and international RSS sources
 - Filters content by keywords to surface only relevant stories
-- Classifies stories with topic alert tags: EU, Election, Court, Immigration, Corruption, Economy
+- Sorts stories by topic: Politics, Economy, EU & World, Justice, Public services
 - In-page reader mode with full article text
 - YouTube video feed from key Hungarian political channels
 - Dark mode support
@@ -21,8 +21,7 @@ Tisza Digest (tiszadigest.com) is a free, independent English-language monitor o
 ## Sources
 
 ### Hungarian News (in Hungarian)
-- Telex — Magyar Péter dedicated feed
-- Telex (Belföldi) — Hungarian domestic news
+- Telex — Independent Hungarian news outlet
 - 444 — Independent Hungarian news outlet
 
 ### International English Press
@@ -37,17 +36,15 @@ Tisza Digest (tiszadigest.com) is a free, independent English-language monitor o
 - Partizán — independent Hungarian political media
 - ATV — Hungarian commercial news broadcaster
 - RTL Hírek — Hungarian RTL news
-- RTL Hungary
 
-## Topic Alert Tags
+## Topics
 
-Stories are automatically tagged by topic:
-- **EU** — European Union, NATO, Brussels
-- **Election** — elections, voting, campaigns, polls
-- **Court** — legal proceedings, prosecution, trials
-- **Immigration** — migration, border, refugees
-- **Corruption** — corruption, fraud, scandal
-- **Economy** — GDP, inflation, budget, cost of living
+Stories are automatically sorted by topic:
+- **Politics** — government, parliament and party news
+- **Economy** — budget, inflation, tax, investment
+- **EU & World** — European Union, NATO, foreign policy, migration
+- **Justice** — courts, police, corruption cases
+- **Public services** — health, education, pensions, transport
 
 ## Contact
 
