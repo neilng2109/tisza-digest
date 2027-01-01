@@ -59,8 +59,8 @@ export const renderBriefing = b => layout({
   <p class="eyebrow">Daily briefing · <time datetime="${b.date}">${longDate(b.date)}</time></p>
   <h1>${show(b.headline)}</h1>
   <p class="intro">${show(b.intro)}</p>
-  <ol>${b.items.map(item => `
-    <li><h2>${show(item.title)}</h2>
+  <ol>${b.items.map((item, i) => `
+    <li id="item-${i + 1}"><h2>${show(item.title)}</h2>
       <p>${show(item.text)}</p>
       <p class="sources">Sources: ${item.sources.map(s => `<a href="${esc(s.url)}" target="_blank" rel="noopener">${show(s.name)}</a>`).join(', ')}</p></li>`).join('')}
   </ol>
@@ -109,7 +109,9 @@ export function injectBriefing(html, b) {
   return replaceBlock(html, 'BRIEFING', `<section class="briefing">
   <p class="briefing-label">Daily briefing · ${longDate(b.date)}</p>
   <h2><a href="/briefing/${b.date}">${show(b.headline)}</a></h2>
-  <p>${show(b.intro)}</p>
+  <ol>${b.items.map((item, i) => `
+    <li><a href="/briefing/${b.date}#item-${i + 1}">${show(item.title)}</a></li>`).join('')}
+  </ol>
   <p class="briefing-links"><a href="/briefing/${b.date}">Read the briefing →</a> <a href="/briefing">All briefings</a></p>
 </section>`);
 }
