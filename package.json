@@ -1,0 +1,15 @@
+{
+  "name": "tisza-digest",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@netlify/blobs": "^11.1.15",
+    "fast-xml-parser": "^5.12.2"
+  }
+}

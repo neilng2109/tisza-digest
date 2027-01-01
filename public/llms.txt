@@ -7,7 +7,7 @@ Tisza Digest (tiszadigest.com) is a free, independent English-language monitor o
 - Aggregates news about Magyar Péter and Tisza Party from Hungarian and international RSS sources
 - Filters content by keywords to surface only relevant stories
 - Sorts stories by topic: Politics, Economy, EU & World, Justice, Public services
-- In-page reader mode with full article text
+- Links every story to the original article
 - YouTube video feed from key Hungarian political channels
 - Dark mode support
 - Completely free, no login required

@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tisza Digest — Magyar Péter & Tisza Party in English</title>
+<meta name="description" content="Daily English-language digest of Magyar Péter and Tisza Party speeches, announcements, interviews and news. Translated from Hungarian sources.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://tiszadigest.com/">
+
+<!-- Open Graph (WhatsApp, Facebook, LinkedIn previews) -->
+<meta property="og:title" content="Tisza Digest — Magyar Péter in English">
+<meta property="og:description" content="Daily English-language digest of Magyar Péter and Tisza Party speeches, announcements and news. Translated from Hungarian.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://tiszadigest.com/">
+<meta property="og:image" content="https://tiszadigest.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Tisza Digest — Hungarian politics in English">
+
+<!-- Twitter/X card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://tiszadigest.com/og-image.png">
+<meta name="twitter:title" content="Tisza Digest — Magyar Péter in English">
+<meta name="twitter:description" content="Daily English-language digest of Magyar Péter and Tisza Party news, translated from Hungarian sources.">
+
+<!-- Favicon -->
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%230099cc'/><text x='50%25' y='54%25' font-size='18' text-anchor='middle' dominant-baseline='middle' fill='white' font-family='Georgia,serif' font-weight='700'>T</text></svg>">
+<!-- Google Analytics — only loaded once the visitor has accepted (see consent banner) -->
+<script>
+  const GA_ID = 'G-KGFG6E1JPP';
+  const CONSENT_KEY = 'tisza_analytics_consent';
+  let analyticsLoaded = false;
+
+  function getAnalyticsConsent() {
+    try { return localStorage.getItem(CONSENT_KEY); } catch(e) { return null; }
+  }
+
+  function enableAnalytics() {
+    window['ga-disable-' + GA_ID] = false;
+    if (analyticsLoaded) return;
+    analyticsLoaded = true;
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function() { dataLayer.push(arguments); };
+    gtag('js', new Date());
+    gtag('config', GA_ID);
+    const s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
+    document.head.appendChild(s);
+  }
+
+  function disableAnalytics() {
+    window['ga-disable-' + GA_ID] = true;
+    // Google sets its cookies on the top-level domain, so clear both variants
+    const domains = ['', '; domain=.' + location.hostname.replace(/^www\./, '')];
+    document.cookie.split('; ').map(c => c.split('=')[0])
+      .filter(name => name === '_ga' || name.startsWith('_ga_'))
+      .forEach(name => domains.forEach(d => {
+        document.cookie = name + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/' + d;
+      }));
+  }
+
+  // Without a "yes", also clears cookies set before this banner existed
+  if (getAnalyticsConsent() === 'yes') enableAnalytics(); else disableAnalytics();
+</script>
+
+<style>
+  /* Fonts are self-hosted so visitors' browsers never contact Google Fonts */
+  @font-face {
+    font-family: 'Playfair Display';
+    font-weight: 400 700;
+    font-display: swap;
+    src: url('/fonts/playfair-display-latin-ext.woff2') format('woff2');
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+  }
+  @font-face {
+    font-family: 'Playfair Display';
+    font-weight: 400 700;
+    font-display: swap;
+    src: url('/fonts/playfair-display-latin.woff2') format('woff2');
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  }
+  @font-face {
+    font-family: 'IBM Plex Sans';
+    font-weight: 300 500;
+    font-display: swap;
+    src: url('/fonts/ibm-plex-sans-latin-ext.woff2') format('woff2');
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+  }
+  @font-face {
+    font-family: 'IBM Plex Sans';
+    font-weight: 300 500;
+    font-display: swap;
+    src: url('/fonts/ibm-plex-sans-latin.woff2') format('woff2');
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  }
+  @font-face {
+    font-family: 'IBM Plex Mono';
+    font-weight: 400;
+    font-display: swap;
+    src: url('/fonts/ibm-plex-mono-latin-ext.woff2') format('woff2');
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+  }
+  @font-face {
+    font-family: 'IBM Plex Mono';
+    font-weight: 400;
+    font-display: swap;
+    src: url('/fonts/ibm-plex-mono-latin.woff2') format('woff2');
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  }
+
+  :root {
+    --ink: #0f0e0c;
+    --paper: #f5f1ea;
+    --paper-mid: #ece8e0;
+    --paper-dark: #ddd8ce;
+    --accent: #0099cc;
+    --accent-light: rgba(136,232,255,0.15);
+    --muted: #6b6560;
+    --rule: rgba(15,14,12,0.12);
+    --font-display: 'Playfair Display', Georgia, serif;
+    --font-body: 'IBM Plex Sans', sans-serif;
+    --font-mono: 'IBM Plex Mono', monospace;
+  }
+
+  body.dark {
+    --ink: #e2e8f0;
+    --paper: #0f1117;
+    --paper-mid: #161b24;
+    --paper-dark: #1e2535;
+    --accent: #88E8FF;
+    --accent-light: rgba(136,232,255,0.12);
+    --muted: #7a8599;
+    --rule: rgba(200,210,230,0.08);
+  }
+  .site-dark-btn {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 5px 14px;
+    border: 1px solid var(--ink);
+    background: transparent;
+    color: var(--ink);
+    cursor: pointer;
+    transition: all 0.15s;
+    white-space: nowrap;
+  }
+  .site-dark-btn:hover { background: var(--ink); color: var(--paper); }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: 15px;
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  /* ── MASTHEAD ── */
+  .masthead {
+    border-bottom: 3px double var(--ink);
+    padding: 2rem 2rem 1.25rem;
+    text-align: center;
+    position: relative;
+  }
+  .masthead-eyebrow {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 0.5rem;
+  }
+  .masthead h1 {
+    font-family: var(--font-display);
+    font-size: clamp(2.2rem, 6vw, 4rem);
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -0.01em;
+  }
+  .masthead h1 span { color: var(--accent); }
+  .masthead-sub {
+    font-family: var(--font-body);
+    font-weight: 300;
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 0.4rem;
+    letter-spacing: 0.05em;
+  }
+  .masthead-date {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--muted);
+    margin-top: 0.75rem;
+    letter-spacing: 0.1em;
+  }
+  .masthead-contact {
+    font-family: var(--font-mono);
+    font-size: 9px;
+    color: var(--muted);
+    margin-top: 0.4rem;
+    letter-spacing: 0.08em;
+  }
+  .masthead-contact a {
+    color: var(--muted);
+    text-decoration: none;
+    border-bottom: 1px solid rgba(15,14,12,0.15);
+  }
+  .masthead-contact a:hover { color: var(--ink); }
+
+  /* ── TOOLBAR ── */
+  .toolbar {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.75rem 2rem;
+    border-bottom: 1px solid var(--rule);
+    flex-wrap: wrap;
+    background: var(--paper);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .tag-btn {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border: 1px solid var(--ink);
+    background: transparent;
+    cursor: pointer;
+    color: var(--ink);
+    transition: all 0.15s;
+    white-space: nowrap;
+  }
+  .tag-btn:hover, .tag-btn.active {
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  .toolbar-right {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+  }
+
+  /* ── STATUS ── */
+  .status-row {
+    padding: 0.4rem 2rem;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    border-bottom: 1px solid var(--rule);
+    min-height: 28px;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+  .status-dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--muted); flex-shrink: 0;
+  }
+
+  /* ── FEED ── */
+  .feed {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 1.5rem 2rem 4rem;
+  }
+
+  .day-rule {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin: 2rem 0 1rem;
+  }
+  .day-rule span {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+  .day-rule::before, .day-rule::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--rule);
+  }
+
+  .card {
+    border: 1px solid var(--rule);
+    border-left: 3px solid var(--ink);
+    padding: 1.25rem 1.5rem;
+    margin-bottom: 1px;
+    background: var(--paper);
+    transition: background 0.15s;
+    position: relative;
+  }
+  .card:hover { background: var(--paper-mid); }
+  .topic-politics { --topic: #185FA5; }
+  .topic-economy  { --topic: #2a7a3a; }
+  .topic-world    { --topic: #7a3db8; }
+  .topic-justice  { --topic: #a03030; }
+  .topic-services { --topic: #96590f; }
+  body.dark .topic-politics { --topic: #6fb1ee; }
+  body.dark .topic-economy  { --topic: #6cc780; }
+  body.dark .topic-world    { --topic: #bd93ea; }
+  body.dark .topic-justice  { --topic: #ee8585; }
+  body.dark .topic-services { --topic: #e0a458; }
+  .card { border-left-color: var(--topic); }
+
+  .card-meta {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-bottom: 0.5rem;
+    flex-wrap: wrap;
+  }
+  .card-type {
+    font-family: var(--font-mono);
+    font-size: 9px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 2px 7px;
+    border: 1px solid currentColor;
+  }
+  .card-type { color: var(--topic); }
+  .card-source {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--muted);
+  }
+  .card-time {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--muted);
+    margin-left: auto;
+  }
+
+  .card-title {
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    font-weight: 600;
+    line-height: 1.3;
+    margin-bottom: 0.5rem;
+    color: var(--ink);
+  }
+  .card-summary {
+    font-size: 13.5px;
+    color: var(--muted);
+    line-height: 1.65;
+    margin-bottom: 0.75rem;
+  }
+  .card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 0.75rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--rule);
+  }
+  .card-link {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.05em;
+    color: var(--accent);
+    text-decoration: none;
+  }
+  .card-link:hover { text-decoration: underline; }
+
+  .card { display: flex; gap: 1.25rem; align-items: flex-start; }
+  .card[hidden], .day[hidden] { display: none; }
+  .card-body { flex: 1; min-width: 0; }
+  .card-thumb { width: 160px; height: auto; flex-shrink: 0; }
+  .card-title a { color: inherit; text-decoration: none; }
+  .card-title a::after { content: ''; position: absolute; inset: 0; } /* whole card is clickable */
+  .card-title a:focus-visible::after { outline: 2px solid var(--accent); }
+  .card:hover .card-link { text-decoration: underline; }
+  .card-original { position: relative; z-index: 1; font-size: 12px; color: var(--muted); }
+  .card-original summary { cursor: pointer; }
+
+  /* ── EMPTY ── */
+  .empty {
+    text-align: center;
+    padding: 5rem 2rem;
+    color: var(--muted);
+  }
+  .empty-title {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    margin-bottom: 0.75rem;
+    color: var(--ink);
+  }
+  .empty p { font-size: 13px; }
+
+  /* ── ANALYTICS CONSENT ── */
+  .consent-banner {
+    position: fixed;
+    left: 0; right: 0; bottom: 0;
+    z-index: 400;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem 1.5rem;
+    padding: 1rem 1.5rem;
+    background: var(--paper-mid);
+    border-top: 1px solid var(--ink);
+    color: var(--ink);
+    font-size: 13px;
+  }
+  .consent-banner[hidden] { display: none; }
+  .consent-banner p { max-width: 560px; }
+  .consent-banner a { color: inherit; }
+  .consent-actions { display: flex; gap: 0.5rem; }
+  .consent-actions button { min-width: 100px; padding: 9px 14px; font-size: 11px; }
+  .consent-link {
+    background: none;
+    border: none;
+    color: var(--muted);
+    font-family: var(--font-body);
+    font-size: 12px;
+    text-decoration: underline;
+    cursor: pointer;
+    margin-bottom: 1.25rem;
+  }
+
+  @media (max-width: 640px) {
+    /* Masthead */
+    .masthead { padding: 1.25rem 1rem 1rem; }
+    .masthead h1 { font-size: 1.9rem; }
+    .masthead-sub { font-size: 11px; }
+
+    /* Toolbar — filter buttons wrap, smaller text, actions on own row */
+    .toolbar {
+      padding: 0.5rem 1rem;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0.5rem;
+    }
+    .toolbar-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+    }
+    .toolbar-filters .tag-btn {
+      font-size: 9px;
+      padding: 3px 9px;
+      letter-spacing: 0.06em;
+    }
+    .toolbar-right {
+      width: 100%;
+      justify-content: flex-end;
+      margin-left: 0;
+    }
+
+    /* Status row */
+    .status-row { padding: 0.4rem 1rem; }
+
+    /* Feed */
+    .feed { padding: 1rem 1rem 3rem; }
+
+    /* Cards */
+    .card { padding: 1rem 1rem; }
+    .card-footer { flex-wrap: wrap; gap: 6px; }
+
+    /* YouTube thumb */
+    .card { flex-direction: column; }
+    .card-body { width: 100%; }
+    .card-thumb { width: 100%; }
+
+    /* Footer */
+    footer { padding: 1.5rem 1rem; }
+  }
+</style>
+<!-- Structured Data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://tiszadigest.com/#app",
+      "name": "Tisza Digest",
+      "url": "https://tiszadigest.com",
+      "description": "Free independent English-language monitor of Magyar Péter and the Tisza Party (Tisztelet és Szabadság) in Hungary. Aggregates and translates news from Hungarian and international sources, updated automatically throughout the day.",
+      "applicationCategory": "NewsApplication",
+      "operatingSystem": "Web",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "GBP"
+      },
+      "featureList": [
+        "Live RSS aggregation from Hungarian and international sources",
+        "Keyword filtering for Magyar Péter and Tisza Party coverage",
+        "Topic filters: Politics, Economy, EU & World, Justice, Public services",
+        "YouTube channel feed integration",
+        "Dark mode",
+        "Updated every 30 minutes"
+      ],
+      "about": [
+        {
+          "@type": "Person",
+          "name": "Magyar Péter",
+          "description": "Prime Minister of Hungary and leader of the Tisza Party"
+        },
+        {
+          "@type": "Organization",
+          "name": "Tisza Party",
+          "alternateName": "Tisztelet és Szabadság",
+          "description": "Hungarian centre-right governing party (Respect and Freedom)"
+        }
+      ],
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "email": "news@tiszadigest.com",
+        "contactType": "editorial"
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://tiszadigest.com/#website",
+      "url": "https://tiszadigest.com",
+      "name": "Tisza Digest",
+      "description": "Independent English-language monitor of Magyar Péter and Tisza Party news",
+      "publisher": { "@id": "https://tiszadigest.com/#app" },
+      "inLanguage": "en"
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<script>
+  try { if (localStorage.getItem('tisza_dark') === '1') document.body.classList.add('dark'); } catch(e) {}
+</script>
+
+<header class="masthead">
+  <div class="masthead-eyebrow">Independent English-language monitor</div>
+  <h1>Tisza <span>Digest</span></h1>
+  <div style="width:60px;height:2px;background:var(--accent);margin:.5rem auto 0;"></div>
+  <div class="masthead-sub">Magyar Péter · Tisztelet és Szabadság Párt · Translated daily</div>
+  <div class="masthead-date" id="mastheadDate"></div>
+  <div class="masthead-contact"><a href="mailto:news@tiszadigest.com">news@tiszadigest.com</a> · <a href="/privacy.html">Privacy</a></div>
+</header>
+
+<div class="toolbar">
+  <div class="toolbar-filters">
+    <button type="button" class="tag-btn active" data-filter="all" aria-pressed="true">All</button>
+    <button type="button" class="tag-btn" data-filter="politics" aria-pressed="false">Politics</button>
+    <button type="button" class="tag-btn" data-filter="economy" aria-pressed="false">Economy</button>
+    <button type="button" class="tag-btn" data-filter="world" aria-pressed="false">EU &amp; World</button>
+    <button type="button" class="tag-btn" data-filter="justice" aria-pressed="false">Justice</button>
+    <button type="button" class="tag-btn" data-filter="services" aria-pressed="false">Public services</button>
+    <button type="button" class="tag-btn" data-filter="youtube" aria-pressed="false">▶ YouTube</button>
+  </div>
+  <div class="toolbar-right">
+    <button type="button" class="site-dark-btn" id="site-dark-btn">☾ Dark mode</button>
+  </div>
+</div>
+
+<div class="status-row">
+  <span class="status-dot"></span>
+  <span><!-- STATUS:START -->Updating…<!-- STATUS:END --></span>
+</div>
+
+<!-- Stories are added here by netlify/edge-functions/homepage.js -->
+<main class="feed" id="feed">
+<!-- FEED:START -->
+  <div class="empty">
+    <div class="empty-title">The latest news is on its way.</div>
+    <p>Please check back in a few minutes.</p>
+  </div>
+<!-- FEED:END -->
+  <p class="empty" id="noMatches" hidden>No stories on this topic right now.</p>
+</main>
+
+<script>
+  document.getElementById('mastheadDate').textContent =
+    new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).toUpperCase();
+
+  // ── DARK MODE ──
+  const darkBtn = document.getElementById('site-dark-btn');
+  function updateDarkButton() {
+    darkBtn.textContent = document.body.classList.contains('dark') ? '☀ Light mode' : '☾ Dark mode';
+  }
+  darkBtn.addEventListener('click', () => {
+    const dark = document.body.classList.toggle('dark');
+    try { localStorage.setItem('tisza_dark', dark ? '1' : '0'); } catch(e) {}
+    updateDarkButton();
+  });
+  updateDarkButton();
+
+  // ── TOPIC FILTERS ──
+  const filterButtons = document.querySelectorAll('[data-filter]');
+  function applyFilter(filter) {
+    filterButtons.forEach(b => {
+      b.classList.toggle('active', b.dataset.filter === filter);
+      b.setAttribute('aria-pressed', b.dataset.filter === filter);
+    });
+    let shown = 0;
+    document.querySelectorAll('.day').forEach(day => {
+      let inDay = 0;
+      day.querySelectorAll('.card').forEach(card => {
+        const match = filter === 'all' || card.dataset.type === filter || card.dataset.topics.split(' ').includes(filter);
+        card.hidden = !match;
+        if (match) inDay++;
+      });
+      day.hidden = !inDay;
+      shown += inDay;
+    });
+    document.getElementById('noMatches').hidden = shown > 0 || !document.querySelector('.card');
+  }
+  filterButtons.forEach(b => b.addEventListener('click', () => applyFilter(b.dataset.filter)));
+
+  // Remove data saved by earlier versions of the site
+  try {
+    Object.keys(localStorage)
+      .filter(k => /^tisza_(digest_|translations_|autotranslate|reader_dark)/.test(k))
+      .forEach(k => localStorage.removeItem(k));
+  } catch(e) {}
+</script>
+
+<footer style="border-top:3px double var(--ink);margin-top:4rem;padding:2.5rem 2rem;text-align:center;">
+  <p style="font-family:var(--font-display);font-size:1.1rem;font-weight:600;color:var(--ink);margin-bottom:0.6rem;">About Tisza Digest</p>
+  <p style="font-family:var(--font-body);font-size:13px;color:var(--muted);max-width:520px;margin:0 auto 1.25rem;line-height:1.7;">
+    An independent English-language monitor tracking Magyar Péter and the Tisza Party.<br>
+    Not affiliated with any political party or organisation.
+  </p>
+  <button type="button" class="consent-link" id="analyticsToggle">Google Analytics cookies are off · turn on</button>
+  <p style="margin-bottom:1.25rem;font-size:12px;"><a href="/privacy.html" style="color:var(--muted);">Privacy</a></p>
+  <p style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:0.12em;color:var(--muted);text-transform:uppercase;">
+    Built by
+    <a href="https://www.whitebridgemarine.com" target="_blank" rel="noopener"
+       style="color:var(--ink);text-decoration:none;border-bottom:1px solid var(--muted);padding-bottom:1px;">
+      Whitebridge Marine Kft
+    </a>
+  </p>
+</footer>
+
+<section class="consent-banner" id="consentBanner" aria-label="Analytics consent" hidden>
+  <p>May we use Google Analytics to see how the site is used? It sets cookies and sends usage data to Google. The site works the same either way. <a href="/privacy.html">Privacy</a></p>
+  <div class="consent-actions">
+    <button type="button" class="site-dark-btn" id="consentDecline">Decline</button>
+    <button type="button" class="site-dark-btn" id="consentAccept">Accept</button>
+  </div>
+</section>
+<script>
+(function() {
+  const banner = document.getElementById('consentBanner');
+  // Works on its own, because some browser extensions hide consent banners
+  const toggle = document.getElementById('analyticsToggle');
+
+  function updateToggle() {
+    toggle.textContent = getAnalyticsConsent() === 'yes'
+      ? 'Google Analytics cookies are on · turn off'
+      : 'Google Analytics cookies are off · turn on';
+  }
+
+  function choose(value) {
+    try { localStorage.setItem(CONSENT_KEY, value); } catch(e) {}
+    if (value === 'yes') enableAnalytics(); else disableAnalytics();
+    banner.hidden = true;
+    updateToggle();
+  }
+
+  document.getElementById('consentAccept').addEventListener('click', () => choose('yes'));
+  document.getElementById('consentDecline').addEventListener('click', () => choose('no'));
+  toggle.addEventListener('click', () => choose(getAnalyticsConsent() === 'yes' ? 'no' : 'yes'));
+
+  updateToggle();
+  if (!getAnalyticsConsent()) banner.hidden = false;
+})();
+</script>
+
+</body>
+</html>
