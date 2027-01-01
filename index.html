@@ -31,7 +31,8 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=IBM+Plex+Sans:wght@300;400;500&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
-<script src="https://cdn.jsdelivr.net/npm/@mozilla/readability@0.5.0/Readability.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@mozilla/readability@0.5.0/Readability.js" integrity="sha384-9PxKsCWFyeD5MBU9O+HvCer7oEKjk70414DZpYxnuOP7mVMJfd1TXIuHGaKiyRTG" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/dompurify@3.5.3/dist/purify.min.js" integrity="sha384-yHtod8D4v/CSCd0FWEpU98w8EQ1K35trvRgcKcVv7bvcUR+2ucCDcgCTM/VNKUoU" crossorigin="anonymous"></script>
 <style>
   :root {
     --ink: #0f0e0c;
@@ -820,13 +821,13 @@
         {
           "@type": "Person",
           "name": "Magyar Péter",
-          "description": "Hungarian opposition politician and leader of the Tisza Party"
+          "description": "Prime Minister of Hungary and leader of the Tisza Party"
         },
         {
           "@type": "Organization",
           "name": "Tisza Party",
           "alternateName": "Tisztelet és Szabadság",
-          "description": "Hungarian centre-right opposition party (Respect and Freedom)"
+          "description": "Hungarian centre-right governing party (Respect and Freedom)"
         }
       ],
       "contactPoint": {
@@ -881,7 +882,7 @@
 
   <div class="toolbar-right">
     <label class="auto-translate-label" title="Automatically translate Hungarian articles after fetching">
-      <input type="checkbox" id="autoTranslate" onchange="saveAutoTranslatePref()">
+      <input type="checkbox" id="autoTranslate" checked onchange="saveAutoTranslatePref()">
       🌐 Auto-translate
     </label>
     <button class="fetch-btn blue" id="translateAllBtn" onclick="translateAll()" style="display:none;">
@@ -920,6 +921,7 @@ const CORS_PROXIES = [
   'https://api.codetabs.com/v1/proxy?quest=',
 ];
 
+// Each source's host must also be listed in netlify/lib/allowed-fetch.js
 const SOURCES = [
   {
     name: 'Telex',
@@ -991,7 +993,7 @@ const SOURCES = [
 ];
 
 const KEYWORDS = [
-  'magyar péter','magyar peter','peter magyar',
+  'magyar péter','magyar peter','peter magyar','péter magyar',
   'tisza párt','tisza party','tisza-párt',
   'tisztelet és szabadság','tisztelet es szabadsag',
 ];
@@ -1012,8 +1014,8 @@ function getAlerts(text) {
 }
 
 // ── CACHE ────────────────────────────────────────────────
-const CACHE_KEY    = 'tisza_digest_items_v6';
-const CACHE_TS_KEY = 'tisza_digest_ts_v6';
+const CACHE_KEY    = 'tisza_digest_items_v7';
+const CACHE_TS_KEY = 'tisza_digest_ts_v7';
 const CACHE_TTL    = 60 * 60 * 1000; // 1 hour
 
 function saveToCache() {
@@ -1030,7 +1032,8 @@ function loadFromCache() {
     if (!ts || age > CACHE_TTL) return false;
     const items = JSON.parse(localStorage.getItem(CACHE_KEY) || 'null');
     if (!items || !items.length) return false;
-    allItems = items;
+    const showEN = document.getElementById('autoTranslate').checked;
+    allItems = items.map(item => applySavedTranslation(item, showEN));
     const ageMin = Math.round(age / 60000);
     const ageLabel = ageMin < 2 ? 'just now' : `${ageMin} min ago`;
     setStatus(`${allItems.length} cached articles from ${ageLabel} — press Refresh to update`, 'cached');
@@ -1039,6 +1042,35 @@ function loadFromCache() {
     document.getElementById('btnLabel').textContent = 'Refresh';
     return true;
   } catch(e) { return false; }
+}
+
+// ── SAVED TRANSLATIONS ───────────────────────────────────
+// Kept separately from the article cache so a refresh doesn't discard them
+const TRANS_KEY = 'tisza_translations_v1';
+const TRANS_MAX = 300;
+let savedTranslations = {};
+try { savedTranslations = JSON.parse(localStorage.getItem(TRANS_KEY)) || {}; } catch(e) {}
+
+function translationKey(item) {
+  return item.origTitle + '\n' + item.origSummary;
+}
+
+function saveTranslation(item, translation) {
+  savedTranslations[translationKey(item)] = translation;
+  savedTranslations = Object.fromEntries(Object.entries(savedTranslations).slice(-TRANS_MAX));
+  try { localStorage.setItem(TRANS_KEY, JSON.stringify(savedTranslations)); }
+  catch(e) { console.warn('Translation save failed', e); }
+}
+
+function applySavedTranslation(item, showEN) {
+  const saved = item.needsTranslation && savedTranslations[translationKey(item)];
+  if (!saved) return item;
+  item.transTitle     = saved.title;
+  item.transSummary   = saved.summary;
+  item.transKeyPoints = saved.keyPoints;
+  item.translated     = true;
+  item.showingTranslation = showEN;
+  return item;
 }
 
 // ── SITE DARK MODE ───────────────────────────────────────
@@ -1066,7 +1098,7 @@ function saveAutoTranslatePref() {
 function loadAutoTranslatePref() {
   try {
     const v = localStorage.getItem('tisza_autotranslate');
-    if (v === '1') document.getElementById('autoTranslate').checked = true;
+    document.getElementById('autoTranslate').checked = v !== '0'; // on unless switched off
   } catch(e) {}
 }
 
@@ -1179,6 +1211,10 @@ async function fetchAll() {
     renderFeed();
     document.getElementById('translateAllBtn').style.display = 'flex';
 
+    if (allItems.some(i => !i.translated)) {
+      document.getElementById('translateAllLabel').textContent = '🌐 Translate all';
+    }
+
     // Auto-translate if enabled
     if (document.getElementById('autoTranslate').checked) {
       await translateAll(true);
@@ -1206,15 +1242,12 @@ function dedupe(raw) {
 }
 
 async function fetchSource(source) {
-  const sep = source.url.includes('?') ? '&' : '?';
-  const freshUrl = source.url + sep + '_=' + Date.now();
-
   const isNetlify = !['localhost','127.0.0.1',''].includes(window.location.hostname)
     && !window.location.protocol.startsWith('file');
 
   const attempts = isNetlify
-    ? [() => fetch(`/.netlify/functions/fetch-rss?url=${encodeURIComponent(freshUrl)}`, { signal: AbortSignal.timeout(10000) })]
-    : CORS_PROXIES.map(p => () => fetch(p + encodeURIComponent(freshUrl), { signal: AbortSignal.timeout(7000) }));
+    ? [() => fetch(`/.netlify/functions/fetch-rss?url=${encodeURIComponent(source.url)}`, { cache: 'no-store', signal: AbortSignal.timeout(10000) })]
+    : CORS_PROXIES.map(p => () => fetch(p + encodeURIComponent(source.url), { cache: 'no-store', signal: AbortSignal.timeout(7000) }));
 
   let lastErr;
   for (const attempt of attempts) {
@@ -1302,7 +1335,7 @@ function processItem(item, source) {
   const needsTr  = source.lang === 'hu';
 
   const kp = extractKeyPoints(rawDesc);
-  return {
+  return applySavedTranslation({
     title:          rawTitle || '(no title)',
     summary:        rawDesc  || '(no summary)',
     type,
@@ -1311,7 +1344,7 @@ function processItem(item, source) {
     pubDate:        pub,
     dateLabel:      formatDate(pub),
     timeLabel:      formatTime(pub),
-    url:            item.link || '',
+    url:            /^https?:\/\//i.test(item.link || '') ? item.link : '',
     thumb:          item.thumb || '',
     lang:           source.lang,
     keyPoints:      kp,
@@ -1325,22 +1358,17 @@ function processItem(item, source) {
     transTitle:     null,
     transSummary:   null,
     transKeyPoints: null,
-  };
+  }, document.getElementById('autoTranslate').checked);
 }
 
 // ── TRANSLATION ───────────────────────────────────────────
 async function googleTranslate(text, sourceLang = 'hu') {
   if (!text || text.trim().length < 3) return text;
-  try {
-    const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=${sourceLang}&tl=en&dt=t&q=${encodeURIComponent(text)}`;
-    const res  = await fetch(url, { signal: AbortSignal.timeout(6000) });
-    if (!res.ok) throw new Error('translate failed');
-    const data = await res.json();
-    return data[0].map(chunk => chunk[0]).join('');
-  } catch(e) {
-    console.warn('Translation failed:', e.message);
-    return text;
-  }
+  const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=${sourceLang}&tl=en&dt=t&q=${encodeURIComponent(text)}`;
+  const res  = await fetch(url, { signal: AbortSignal.timeout(6000) });
+  if (!res.ok) throw new Error(`Translation failed (${res.status})`);
+  const data = await res.json();
+  return data[0].map(chunk => chunk[0]).join('');
 }
 
 async function translateCard(idx) {
@@ -1356,18 +1384,25 @@ async function translateCard(idx) {
   const btn = document.querySelector(`[data-translate="${idx}"]`);
   if (btn) { btn.disabled = true; btn.textContent = 'Translating…'; }
 
-  const [title, summary] = await Promise.all([
-    googleTranslate(item.origTitle),
-    googleTranslate(item.origSummary)
-  ]);
-  const kp = await Promise.all((item.origKeyPoints || []).map(p => googleTranslate(p)));
+  let translation;
+  try {
+    const [title, summary, ...keyPoints] = await Promise.all(
+      [item.origTitle, item.origSummary, ...(item.origKeyPoints || [])].map(t => googleTranslate(t))
+    );
+    translation = { title, summary, keyPoints };
+  } catch(e) {
+    console.warn(e.message);
+    if (btn) { btn.disabled = false; btn.textContent = '🌐 Retry'; }
+    return;
+  }
+  saveTranslation(item, translation);
 
-  item.transTitle     = title;
-  item.transSummary   = summary;
-  item.transKeyPoints = kp;
-  item.translated     = true;
-
-  showTranslation(idx, true);
+  // The feed may have been refreshed or re-sorted while we waited
+  const key = translationKey(item);
+  const currentIdx = allItems.findIndex(i => translationKey(i) === key);
+  if (currentIdx === -1) return;
+  applySavedTranslation(allItems[currentIdx], true);
+  showTranslation(currentIdx, true);
 }
 
 function showTranslation(idx, showEN) {
@@ -1406,11 +1441,13 @@ async function translateAll(silent = false) {
   const label = document.getElementById('translateAllLabel');
   btn.disabled = true;
 
-  const untranslated = allItems
-    .map((item, i) => ({ item, i }))
-    .filter(({ item }) => !item.translated);
+  const untranslated = allItems.filter(item => !item.translated);
 
-  if (!untranslated.length) { btn.disabled = false; return; }
+  if (!untranslated.length) {
+    label.textContent = '✓ All translated';
+    btn.disabled = false;
+    return;
+  }
 
   label.innerHTML = '<span class="spin"></span> Translating…';
   if (!silent) setStatus(`Translating ${untranslated.length} articles…`, false);
@@ -1418,15 +1455,16 @@ async function translateAll(silent = false) {
   // Batch of 3 to avoid rate limiting
   for (let i = 0; i < untranslated.length; i += 3) {
     const batch = untranslated.slice(i, i + 3);
-    await Promise.all(batch.map(({ i: idx }) => translateCard(idx)));
+    await Promise.all(batch.map(item => translateCard(allItems.indexOf(item))));
     if (!silent) {
       setStatus(`Translated ${Math.min(i + 3, untranslated.length)} of ${untranslated.length}…`, false);
     }
   }
 
   const now = new Date().toLocaleTimeString('en-GB', { hour:'2-digit', minute:'2-digit' });
-  if (!silent) setStatus(`All articles translated · ${now}`, 'live');
-  label.textContent = '✓ All translated';
+  const failed = allItems.filter(item => !item.translated).length;
+  if (!silent) setStatus(failed ? `${failed} articles could not be translated — try again shortly` : `All articles translated · ${now}`, failed ? false : 'live');
+  label.textContent = failed ? `🌐 Translate ${failed} remaining` : '✓ All translated';
   btn.disabled = false;
 }
 
@@ -1521,11 +1559,7 @@ function renderFeed() {
     const isYT   = item.sourceType === 'youtube';
     const ytBadge = isYT ? `<span class="yt-badge">▶ YouTube</span>` : '';
     // YouTube opens externally; news articles open in Reader by default
-    const cardClick = item.url
-      ? isYT
-        ? `onclick="window.open('${escAttr(item.url)}','_blank','noopener')"`
-        : `onclick="openReader('${escAttr(item.url)}','${escAttr(displayTitle)}','${item.lang}','${escAttr(item.source)}')"`
-      : '';
+    // (handled by the click listener on #feed, below)
 
     const bodyContent = `
       <div class="card-meta">
@@ -1539,10 +1573,10 @@ function renderFeed() {
       <p class="card-summary">${escHtml(displaySummary)}</p>
       ${kp}
       ${alertBadgesHtml}
-      <div class="card-footer" onclick="event.stopPropagation()">${link}${transBtn}</div>`;
+      <div class="card-footer">${link}${transBtn}</div>`;
 
     html += `
-    <article class="card ${item.type}${alertClass}" data-card="${idx}" ${alertStyle} ${cardClick}>
+    <article class="card ${item.type}${alertClass}" data-card="${idx}" ${alertStyle}>
       ${isYT && item.thumb
         ? `<div class="card-with-thumb"><img class="card-thumb" src="${escHtml(item.thumb)}" alt="" loading="lazy" onerror="this.style.display='none'"><div class="card-body">${bodyContent}</div></div>`
         : bodyContent}
@@ -1551,6 +1585,18 @@ function renderFeed() {
 
   feed.innerHTML = html;
 }
+
+document.getElementById('feed').addEventListener('click', e => {
+  const card = e.target.closest('.card');
+  if (!card || e.target.closest('.card-footer')) return;
+  const item = allItems[card.dataset.card];
+  if (!item || !item.url) return;
+  if (item.sourceType === 'youtube') {
+    window.open(item.url, '_blank', 'noopener');
+  } else {
+    openReader(item.url, item.showingTranslation ? item.transTitle : item.title, item.lang, item.source);
+  }
+});
 
 function showSkeletons() {
   document.getElementById('feed').innerHTML = Array(6).fill(`
@@ -1573,15 +1619,11 @@ function setStatus(msg, mode) {
 
 // ── UTILS ────────────────────────────────────────────────
 function stripHtml(html) {
-  const div = document.createElement('div');
-  div.innerHTML = html;
-  return div.textContent || div.innerText || '';
+  // DOMParser documents are inert: scripts and onerror handlers never run
+  return new DOMParser().parseFromString(html, 'text/html').body.textContent || '';
 }
 function escHtml(s) {
   return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
-}
-function escAttr(s) {
-  return String(s).replace(/'/g,'&#39;').replace(/"/g,'&quot;');
 }
 function formatDate(str) {
   try { return new Date(str).toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'}); }
@@ -1618,8 +1660,8 @@ async function openReader(url, title, lang, source) {
   if (url.includes('news.google.com')) {
     document.getElementById('readerContent').innerHTML = `
       <div style="padding:2rem;">
-        <p style="font-family:var(--font-body);font-size:15px;line-height:1.7;color:var(--ink);margin-bottom:1.5rem;">${title}</p>
-        <a href="${url}" target="_blank" rel="noopener" style="font-family:var(--font-mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;padding:8px 18px;background:var(--accent);color:#fff;text-decoration:none;display:inline-block;"
+        <p style="font-family:var(--font-body);font-size:15px;line-height:1.7;color:var(--ink);margin-bottom:1.5rem;">${escHtml(title)}</p>
+        <a href="${escHtml(url)}" target="_blank" rel="noopener" style="font-family:var(--font-mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;padding:8px 18px;background:var(--accent);color:#fff;text-decoration:none;display:inline-block;"
         >Read original →</a>
       </div>`;
     document.getElementById('readerShareBtn').style.display = '';
@@ -1646,8 +1688,11 @@ async function openReader(url, title, lang, source) {
     const article = new Readability(doc).parse();
     if (!article) throw new Error('Could not extract article text — the site may block automated access.');
 
-    readerOrigHTML = article.content;
-    renderReaderArticle(article.title || title, article.byline, article.content);
+    readerOrigHTML = DOMPurify.sanitize(article.content, {
+      FORBID_TAGS: ['style', 'form', 'input', 'button', 'textarea', 'select'],
+      FORBID_ATTR: ['style'],
+    });
+    renderReaderArticle(article.title || title, article.byline, readerOrigHTML);
     document.getElementById('readerShareBtn').style.display = '';
 
     if (lang === 'hu') {
@@ -1678,15 +1723,21 @@ async function translateReaderContent() {
   if (!bodyEl) return;
 
   // Grab all text nodes in paragraphs and headings and translate them
+  let failed = 0;
   const elements = Array.from(bodyEl.querySelectorAll('p, h1, h2, h3, li'));
   for (const el of elements) {
     const original = el.textContent.trim();
     if (original.length < 4) continue;
-    const translated = await googleTranslate(original, readerLang);
-    el.textContent = translated;
+    try {
+      el.textContent = await googleTranslate(original, readerLang);
+    } catch(e) {
+      console.warn(e.message);
+      failed++;
+    }
+    if (!bodyEl.isConnected) return; // another article was opened meanwhile
   }
 
-  btn.textContent = '✓ Translated';
+  btn.textContent = failed ? '⚠ Partly translated' : '✓ Translated';
 }
 
 function closeReader() {
