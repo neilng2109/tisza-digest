@@ -1,3 +1,4 @@
+import { askForJson, describeStories } from './claude.js';
 import { budapestDate, budapestTime } from './dates.js';
 
 const MAX_ITEMS = 5;
@@ -36,17 +37,8 @@ const SCHEMA = object({
 });
 
 // Returns a function that sends the stories to Claude and returns its answer
-export const askClaude = client => async stories => {
-  const message = await client.messages.stream({
-    model: 'claude-opus-5-6',
-    max_tokens: 16000,
-    system: INSTRUCTIONS,
-    messages: [{ role: 'user', content: JSON.stringify(stories) }],
-    output_config: { effort: 'medium', format: { type: 'json_schema', schema: SCHEMA } },
-  }).finalMessage();
-  if (message.stop_reason !== 'end_turn') throw new Error(`Claude stopped early: ${message.stop_reason}`);
-  return JSON.parse(message.content.filter(b => b.type === 'text').map(b => b.text).join(''));
-};
+export const askClaude = client => input =>
+  askForJson(client, { model: 'claude-opus-5-6', effort: 'medium', system: INSTRUCTIONS, schema: SCHEMA, input });
 
 // Netlify schedules run in UTC, so the job starts at 15:45 and 16:45 UTC.
 // Only one of those is 17:45 in Budapest, depending on the season.
@@ -76,14 +68,7 @@ export async function writeBriefing({ digest, store, ask, now, replace = false }
   const stories = (digest?.items ?? []).filter(s => s.published >= since).slice(0, MAX_STORIES);
   if (!stories.length) return null;
 
-  const answer = await ask(stories.map((s, i) => ({
-    number: i + 1,
-    source: s.source,
-    published: s.published,
-    title: s.title,
-    summary: s.summary,
-    ...(s.lang === 'hu' && { hungarianTitle: s.origTitle, hungarianSummary: s.origSummary }),
-  })));
+  const answer = await ask(describeStories(stories));
 
   const headline = clean(answer.headline);
   const intro = clean(answer.intro);

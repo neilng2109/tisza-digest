@@ -371,6 +371,8 @@
   .card-title a::after { content: ''; position: absolute; inset: 0; } /* whole card is clickable */
   .card-title a:focus-visible::after { outline: 2px solid var(--accent); }
   .card:hover .card-link { text-decoration: underline; }
+  .card-also { font-size: 12.5px; color: var(--muted); margin-top: 0.5rem; }
+  .card-also a { position: relative; z-index: 1; display: inline-block; padding: 0.2rem 0; color: var(--ink); }
   .card-original { position: relative; z-index: 1; font-size: 12px; color: var(--muted); }
   .card-original summary { cursor: pointer; }
 
@@ -425,7 +427,7 @@
     .briefing li { padding: 0.35rem 0; }
     .card { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 0.75rem; padding: 0.9rem 1rem; }
     .card-body { display: contents; }
-    .card-meta, .card-title, .card-summary, .card-footer { grid-column: 1 / -1; }
+    .card-meta, .card-title, .card-summary, .card-also, .card-footer { grid-column: 1 / -1; }
     .card-footer { flex-wrap: wrap; gap: 6px; margin-top: 0.5rem; padding-top: 0.5rem; }
 
     /* A small video picture beside the headline */
@@ -570,7 +572,7 @@
     document.querySelectorAll('.day').forEach(day => {
       let inDay = 0;
       day.querySelectorAll('.card').forEach(card => {
-        const match = filter === 'all' || card.dataset.type === filter || card.dataset.topics.split(' ').includes(filter);
+        const match = filter === 'all' || card.dataset.type.split(' ').includes(filter) || card.dataset.topics.split(' ').includes(filter);
         card.hidden = !match;
         if (match) inDay++;
       });

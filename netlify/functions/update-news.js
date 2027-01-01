@@ -15,7 +15,7 @@ async function fetchText(url) {
   return res.text();
 }
 
-export default async function updateNews() {
+export default async function updateNews(request, context) {
   const digest = await updateDigest({
     previous: await readDigest({ consistency: 'strong' }),
     sources: SOURCES,
@@ -27,6 +27,17 @@ export default async function updateNews() {
 
   const waiting = digest.items.filter(i => !i.title).length;
   console.log(`Saved ${digest.items.length} stories, ${waiting} waiting for translation, ${digest.usage.chars} characters translated this month`);
+
+  // Runs on its own, so a problem there can't affect the news
+  try {
+    await fetch(new URL('/api/group-stories', context.site.url), {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${process.env.BRIEFING_PASSWORD}` },
+      signal: AbortSignal.timeout(5000),
+    });
+  } catch (e) {
+    console.error(`Could not start grouping: ${e.message}`);
+  }
 }
 
 export const config = { schedule: '*/30 * * * *' };

@@ -13,8 +13,8 @@ const cookie = (p = password, t = now) => `__Host-briefing=${createSession(p, t)
 async function setup(briefing = sampleBriefing({ status: 'draft' })) {
   const store = briefingStore(memoryBlobs());
   if (briefing) await store.save(briefing);
-  const started = [];
-  return { store, started, options: { store, password, now, startDraft: async () => { started.push(1); } } };
+  const started = [], grouped = [];
+  return { store, started, grouped, options: { store, password, now, startDraft: async () => { started.push(1); }, startGrouping: async () => { grouped.push(1); } } };
 }
 const get = (o, { signedIn = true, query = '' } = {}) =>
   handleReview(new Request(URL_ + query, { headers: signedIn ? { cookie: cookie() } : {} }), o);
@@ -39,7 +39,7 @@ test('signed-out visitors see only the sign-in form', async () => {
   const { options, store } = await setup();
   const html = await (await get(options, { signedIn: false })).text();
   assert.ok(html.includes('type="password"') && !html.includes('Government sets out'));
-  for (const action of ['publish', 'save', 'discard', 'withdraw', 'write']) {
+  for (const action of ['publish', 'save', 'discard', 'withdraw', 'write', 'group']) {
     const res = await post(options, form({ action }), { cookie: '' });
     assert.equal(res.status, 401);
   }
@@ -139,4 +139,13 @@ test('escapes saved text and keeps the page private', async () => {
   assert.match(res.headers.get('cache-control'), /no-store/);
   assert.match(res.headers.get('content-security-policy'), /default-src 'none'/);
   assert.equal(res.headers.get('x-frame-options'), 'DENY');
+});
+
+test('a signed-in editor can group the stories again', async () => {
+  const { options, grouped } = await setup();
+  assert.equal((await post(options, { action: 'group' }, { cookie: '' })).status, 401);
+  assert.equal((await post(options, { action: 'group' }, { origin: 'https://example.com' })).status, 403);
+  assert.equal(grouped.length, 0);
+  assert.equal((await post(options, { action: 'group' })).headers.get('location'), '/review?grouping');
+  assert.equal(grouped.length, 1);
 });
