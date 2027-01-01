@@ -1485,6 +1485,9 @@ function showTranslation(idx, showEN) {
   const footer = card.querySelector('.card-footer');
   const existing = footer.querySelector('.trans-toggle-wrap');
   if (existing) existing.remove();
+  footer.querySelector('[data-translate]')?.remove();
+  const huFlag = card.querySelector('.hu-flag');
+  if (huFlag) huFlag.hidden = showEN;
 
   const wrap = document.createElement('span');
   wrap.className = 'trans-toggle-wrap';
@@ -1597,8 +1600,8 @@ function renderFeed() {
       : '<span></span>';
 
 
-    const huFlag = item.needsTranslation && !item.showingTranslation
-      ? `<span style="font-size:11px;color:var(--muted);font-family:var(--font-mono);">🇭🇺 HU</span>` : '';
+    const huFlag = item.needsTranslation
+      ? `<span class="hu-flag" ${item.showingTranslation ? 'hidden' : ''} style="font-size:11px;color:var(--muted);font-family:var(--font-mono);">🇭🇺 HU</span>` : '';
 
     let transBtn = '';
     if (item.needsTranslation) {
