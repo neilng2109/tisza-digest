@@ -1,10 +1,8 @@
+import { esc, replaceBlock } from './html.js';
 import { maskSwearing } from './mask.js';
 import { TOPICS, DEFAULT_TOPIC } from './rules.js';
 
 const LABELS = Object.fromEntries([...TOPICS, DEFAULT_TOPIC].map(t => [t.id, t.label]));
-
-const ESCAPES = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
-const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ESCAPES[c]);
 
 const formatter = options => {
   const f = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Budapest', ...options });
@@ -52,11 +50,6 @@ function renderFeed(items) {
 <section class="day">
   <div class="day-rule"><span>${day}</span></div>${list.map(renderCard).join('')}
 </section>`).join('');
-}
-
-function replaceBlock(html, name, content) {
-  const pattern = new RegExp(`<!-- ${name}:START -->[\\s\\S]*?<!-- ${name}:END -->`);
-  return html.replace(pattern, () => content);
 }
 
 export function injectFeed(html, digest) {

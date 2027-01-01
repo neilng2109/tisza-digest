@@ -9,6 +9,7 @@ Tisza Digest (tiszadigest.com) is a free, independent English-language monitor o
 - Sorts stories by topic: Politics, Economy, EU & World, Justice, Public services
 - Links every story to the original article
 - YouTube video feed from key Hungarian political channels
+- Daily briefing: a short plain-English summary of Hungarian politics, at https://tiszadigest.com/briefing
 - Dark mode support
 - Completely free, no login required
 
