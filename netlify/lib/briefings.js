@@ -12,7 +12,12 @@ export function briefingStore(blobs) {
   return {
     listPublished,
     listRecent: async () => (await readIndex()).slice(0, 14),
-    latestPublished: async () => (await listPublished())[0] ?? null,
+    // The index has no items, so read the briefing itself
+    async latestPublished() {
+      const [latest] = await listPublished();
+      const briefing = latest && await blobs.get(latest.date, { type: 'json' });
+      return briefing?.status === 'published' ? briefing : null;
+    },
     get: async date => (isDay(date) ? blobs.get(date, { type: 'json' }) : null),
 
     async save(briefing) {
