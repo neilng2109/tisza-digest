@@ -20,13 +20,43 @@
 
 <!-- Favicon -->
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%230099cc'/><text x='50%25' y='54%25' font-size='18' text-anchor='middle' dominant-baseline='middle' fill='white' font-family='Georgia,serif' font-weight='700'>T</text></svg>">
-<!-- Google Analytics -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-KGFG6E1JPP"></script>
+<!-- Google Analytics — only loaded once the visitor has accepted (see consent banner) -->
 <script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-KGFG6E1JPP');
+  const GA_ID = 'G-KGFG6E1JPP';
+  const CONSENT_KEY = 'tisza_analytics_consent';
+  let analyticsLoaded = false;
+
+  function getAnalyticsConsent() {
+    try { return localStorage.getItem(CONSENT_KEY); } catch(e) { return null; }
+  }
+
+  function enableAnalytics() {
+    window['ga-disable-' + GA_ID] = false;
+    if (analyticsLoaded) return;
+    analyticsLoaded = true;
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function() { dataLayer.push(arguments); };
+    gtag('js', new Date());
+    gtag('config', GA_ID);
+    const s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
+    document.head.appendChild(s);
+  }
+
+  function disableAnalytics() {
+    window['ga-disable-' + GA_ID] = true;
+    // Google sets its cookies on the top-level domain, so clear both variants
+    const domains = ['', '; domain=.' + location.hostname.replace(/^www\./, '')];
+    document.cookie.split('; ').map(c => c.split('=')[0])
+      .filter(name => name === '_ga' || name.startsWith('_ga_'))
+      .forEach(name => domains.forEach(d => {
+        document.cookie = name + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/' + d;
+      }));
+  }
+
+  // Without a "yes", also clears cookies set before this banner existed
+  if (getAnalyticsConsent() === 'yes') enableAnalytics(); else disableAnalytics();
 </script>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -730,6 +760,37 @@
     pointer-events: none;
   }
   .share-toast.show { opacity: 1; }
+
+  /* ── ANALYTICS CONSENT ── */
+  .consent-banner {
+    position: fixed;
+    left: 0; right: 0; bottom: 0;
+    z-index: 400;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem 1.5rem;
+    padding: 1rem 1.5rem;
+    background: var(--paper-mid);
+    border-top: 1px solid var(--ink);
+    color: var(--ink);
+    font-size: 13px;
+  }
+  .consent-banner[hidden] { display: none; }
+  .consent-banner p { max-width: 560px; }
+  .consent-actions { display: flex; gap: 0.5rem; }
+  .consent-actions button { min-width: 100px; padding: 9px 14px; font-size: 11px; }
+  .consent-link {
+    background: none;
+    border: none;
+    color: var(--muted);
+    font-family: var(--font-body);
+    font-size: 12px;
+    text-decoration: underline;
+    cursor: pointer;
+    margin-bottom: 1.25rem;
+  }
 
   @media (max-width: 640px) {
     /* Masthead */
@@ -1831,6 +1892,7 @@ applyReaderDark();
     An independent English-language monitor tracking Magyar Péter and the Tisza Party.<br>
     Not affiliated with any political party or organisation.
   </p>
+  <button type="button" class="consent-link" id="analyticsToggle">Google Analytics cookies are off · turn on</button>
   <p style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:0.12em;color:#6b6560;text-transform:uppercase;">
     Built by
     <a href="https://www.whitebridgemarine.com" target="_blank" rel="noopener"
@@ -1839,6 +1901,41 @@ applyReaderDark();
     </a>
   </p>
 </footer>
+
+<section class="consent-banner" id="consentBanner" aria-label="Analytics consent" hidden>
+  <p>May we use Google Analytics to see how the site is used? It sets cookies and sends usage data to Google. The site works the same either way.</p>
+  <div class="consent-actions">
+    <button type="button" class="site-dark-btn" id="consentDecline">Decline</button>
+    <button type="button" class="site-dark-btn" id="consentAccept">Accept</button>
+  </div>
+</section>
+<script>
+(function() {
+  const banner = document.getElementById('consentBanner');
+  // Works on its own, because some browser extensions hide consent banners
+  const toggle = document.getElementById('analyticsToggle');
+
+  function updateToggle() {
+    toggle.textContent = getAnalyticsConsent() === 'yes'
+      ? 'Google Analytics cookies are on · turn off'
+      : 'Google Analytics cookies are off · turn on';
+  }
+
+  function choose(value) {
+    try { localStorage.setItem(CONSENT_KEY, value); } catch(e) {}
+    if (value === 'yes') enableAnalytics(); else disableAnalytics();
+    banner.hidden = true;
+    updateToggle();
+  }
+
+  document.getElementById('consentAccept').addEventListener('click', () => choose('yes'));
+  document.getElementById('consentDecline').addEventListener('click', () => choose('no'));
+  toggle.addEventListener('click', () => choose(getAnalyticsConsent() === 'yes' ? 'no' : 'yes'));
+
+  updateToggle();
+  if (!getAnalyticsConsent()) banner.hidden = false;
+})();
+</script>
 
 </body>
 </html>
