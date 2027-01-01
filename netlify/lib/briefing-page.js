@@ -22,12 +22,14 @@ ${path ? `<link rel="canonical" href="${SITE}${path}">
 <meta property="og:image" content="${SITE}/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="/briefing.css">
+<link rel="stylesheet" href="/privacy-choice.css">
+<script src="/privacy-choice.js" defer></script>
 ${head}</head>
 <body>
 <script>try { if (localStorage.getItem('tisza_dark') === '1') document.body.classList.add('dark'); } catch(e) {}</script>
 <header><a class="name" href="/">Tisza <span>Digest</span></a></header>
 <main>${body}</main>
-<footer><a href="/">Latest news</a> · <a href="/briefing">All briefings</a> · <a href="/privacy.html">Privacy</a> · <a href="mailto:news@tiszadigest.com">news@tiszadigest.com</a></footer>
+<footer><button type="button" class="consent-link" id="analyticsToggle" hidden></button><br><a href="/">Latest news</a> · <a href="/briefing">All briefings</a> · <a href="/privacy.html">Privacy</a> · <a href="mailto:news@tiszadigest.com">news@tiszadigest.com</a></footer>
 </body>
 </html>`;
 }
