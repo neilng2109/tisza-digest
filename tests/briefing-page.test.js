@@ -68,3 +68,23 @@ test('the homepage still shows the news without a briefing or if its storage fai
     assert.ok(html.includes('<article') && !html.includes('href="/briefing/2027'));
   }
 });
+
+test('the homepage box lists the briefing headlines, each linked to its place on the page', async () => {
+  const box = injectBriefing(page, sampleBriefing());
+  assert.match(box, /<li><a href="\/briefing\/2027-01-02#item-1">Growth forecast<\/a><\/li>/);
+  assert.match(box, /<li><a href="\/briefing\/2027-01-02#item-2">Balloons<\/a><\/li>/);
+  const { html } = await open('2027-01-02', sampleBriefing());
+  assert.ok(html.indexOf('id="item-1"') < html.indexOf('Growth forecast') && html.indexOf('id="item-2"') < html.indexOf('Balloons') && html.includes('id="item-2"'));
+});
+
+test('the masthead says in plain English what the site is', () => {
+  assert.match(page, /<div class="masthead-sub">Hungarian politics in English, updated through the day<\/div>/);
+});
+
+test('a briefing read back from storage reaches the homepage with its headlines', async () => {
+  const store = briefingStore(memoryBlobs());
+  await store.save(sampleBriefing());
+  await store.save(sampleBriefing({ date: '2027-01-03', headline: 'Still a draft', status: 'draft' }));
+  const html = await home(() => store.latestPublished());
+  assert.ok(html.includes('#item-1">Growth forecast</a>') && !html.includes('Still a draft'));
+});
