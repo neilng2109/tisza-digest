@@ -1,3 +1,4 @@
+import { maskSwearing } from './mask.js';
 import { TOPICS, DEFAULT_TOPIC } from './rules.js';
 
 const LABELS = Object.fromEntries([...TOPICS, DEFAULT_TOPIC].map(t => [t.id, t.label]));
@@ -17,8 +18,8 @@ function renderCard(item) {
   const isVideo = item.type === 'youtube';
   const translated = Boolean(item.title);
   const fromHungarian = item.lang === 'hu';
-  const title = translated ? item.title : item.origTitle;
-  const summary = translated ? item.summary : item.origSummary;
+  const title = translated ? maskSwearing(item.title) : item.origTitle;
+  const summary = translated ? maskSwearing(item.summary) : item.origSummary;
   const lang = translated ? '' : ' lang="hu"';
   const topics = item.topics.filter(id => LABELS[id]);
 
