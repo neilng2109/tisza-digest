@@ -6,15 +6,22 @@
 <title>Tisza Digest — Magyar Péter & Tisza Party in English</title>
 <meta name="description" content="Daily English-language digest of Magyar Péter and Tisza Party speeches, announcements, interviews and news. Translated from Hungarian sources.">
 <meta name="robots" content="index, follow">
+<link rel="canonical" href="https://tiszadigest.com/">
 
 <!-- Open Graph (WhatsApp, Facebook, LinkedIn previews) -->
 <meta property="og:title" content="Tisza Digest — Magyar Péter in English">
 <meta property="og:description" content="Daily English-language digest of Magyar Péter and Tisza Party speeches, announcements and news. Translated from Hungarian.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://tiszadigest.com/">
+<meta property="og:image" content="https://tiszadigest.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Tisza Digest — Hungarian politics in English">
 
 <!-- Twitter/X card -->
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://tiszadigest.com/og-image.png">
 <meta name="twitter:title" content="Tisza Digest — Magyar Péter in English">
 <meta name="twitter:description" content="Daily English-language digest of Magyar Péter and Tisza Party news, translated from Hungarian sources.">
 
@@ -262,8 +269,6 @@
     background: var(--ink);
     color: var(--paper);
   }
-  .tag-btn.accent { border-color: #b8341b; color: #b8341b; }
-  .tag-btn.accent.active { background: #b8341b; border-color: #b8341b; color: #fff; }
 
   .toolbar-right {
     margin-left: auto;
@@ -396,13 +401,19 @@
     transition: background 0.15s;
     position: relative;
   }
-  .card[onclick] { cursor: pointer; }
+  .card { cursor: pointer; }
   .card:hover { background: var(--paper-mid); }
-  .card.speech      { border-left-color: #185FA5; }
-  .card.announcement{ border-left-color: #2a8a4a; }
-  .card.interview   { border-left-color: #7a3db8; }
-  .card.press       { border-left-color: #b8721b; }
-  .card.other       { border-left-color: var(--muted); }
+  .topic-politics { --topic: #185FA5; }
+  .topic-economy  { --topic: #2a7a3a; }
+  .topic-world    { --topic: #7a3db8; }
+  .topic-justice  { --topic: #a03030; }
+  .topic-services { --topic: #96590f; }
+  body.dark .topic-politics { --topic: #6fb1ee; }
+  body.dark .topic-economy  { --topic: #6cc780; }
+  body.dark .topic-world    { --topic: #bd93ea; }
+  body.dark .topic-justice  { --topic: #ee8585; }
+  body.dark .topic-services { --topic: #e0a458; }
+  .card { border-left-color: var(--topic); }
 
   .card-meta {
     display: flex;
@@ -419,11 +430,7 @@
     padding: 2px 7px;
     border: 1px solid currentColor;
   }
-  .card-type.speech      { color: #185FA5; }
-  .card-type.announcement{ color: #2a8a4a; }
-  .card-type.interview   { color: #7a3db8; }
-  .card-type.press       { color: #b8721b; }
-  .card-type.other       { color: var(--muted); }
+  .card-type { color: var(--topic); }
   .card-source {
     font-family: var(--font-mono);
     font-size: 10px;
@@ -513,17 +520,6 @@
     border-radius: 2px;
   }
 
-  .alert-badges { display: flex; gap: 5px; flex-wrap: wrap; margin-top: 8px; }
-  .alert-badge {
-    font-family: var(--font-mono);
-    font-size: 9px;
-    padding: 2px 7px;
-    border-radius: 2px;
-    letter-spacing: 0.08em;
-    font-weight: 500;
-    border: 1px solid currentColor;
-  }
-  .card.has-alert { box-shadow: inset 3px 0 0 0 var(--alert-color, #888); }
 
   /* ── EMPTY / LOADING ── */
   .empty {
@@ -578,23 +574,6 @@
   @keyframes spin { to { transform: rotate(360deg); } }
 
   /* ── SOURCES LEGEND ── */
-  .legend {
-    display: flex;
-    gap: 1.25rem;
-    flex-wrap: wrap;
-    padding: 0.6rem 2rem;
-    border-bottom: 1px solid var(--rule);
-    background: var(--paper-mid);
-  }
-  .legend-item {
-    display: flex;
-    align-items: center;
-    gap: 5px;
-    font-family: var(--font-mono);
-    font-size: 10px;
-    color: var(--muted);
-  }
-  .legend-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
 
   /* ── READER BUTTON ── */
   .reader-btn {
@@ -821,6 +800,7 @@
   }
   .consent-banner[hidden] { display: none; }
   .consent-banner p { max-width: 560px; }
+  .consent-banner a { color: inherit; }
   .consent-actions { display: flex; gap: 0.5rem; }
   .consent-actions button { min-width: 100px; padding: 9px 14px; font-size: 11px; }
   .consent-link {
@@ -839,16 +819,6 @@
     .masthead { padding: 1.25rem 1rem 1rem; }
     .masthead h1 { font-size: 1.9rem; }
     .masthead-sub { font-size: 11px; }
-
-    /* Legend — scrollable single row, hide the long note */
-    .legend {
-      padding: 0.5rem 1rem;
-      flex-wrap: nowrap;
-      overflow-x: auto;
-      -webkit-overflow-scrolling: touch;
-      gap: 1rem;
-    }
-    .legend-item:last-child { display: none; }
 
     /* Toolbar — filter buttons wrap, smaller text, actions on own row */
     .toolbar {
@@ -914,7 +884,7 @@
       "featureList": [
         "Live RSS aggregation from Hungarian and international sources",
         "Keyword filtering for Magyar Péter and Tisza Party coverage",
-        "Topic alert tags: EU, Election, Court, Immigration, Corruption, Economy",
+        "Topic filters: Politics, Economy, EU & World, Justice, Public services",
         "In-page article reader mode",
         "YouTube channel feed integration",
         "Dark mode",
@@ -963,24 +933,15 @@
   <div class="masthead-contact"><a href="mailto:news@tiszadigest.com">news@tiszadigest.com</a> · Independent English-language monitor</div>
 </header>
 
-<div class="legend">
-  <div class="legend-item"><div class="legend-dot" style="background:#185FA5"></div> Speech</div>
-  <div class="legend-item"><div class="legend-dot" style="background:#2a8a4a"></div> Announcement</div>
-  <div class="legend-item"><div class="legend-dot" style="background:#7a3db8"></div> Interview</div>
-  <div class="legend-item"><div class="legend-dot" style="background:#b8721b"></div> Press release</div>
-  <div class="legend-item"><div class="legend-dot" style="background:#888"></div> Other</div>
-  <div class="legend-item" style="margin-left:auto;font-family:var(--font-mono);font-size:10px;color:var(--muted);">⚑ alerts highlight topic keywords</div>
-</div>
-
 <div class="toolbar">
   <div class="toolbar-filters">
     <button class="tag-btn active" onclick="setFilter('all',this)" id="btn-all">All</button>
-    <button class="tag-btn" onclick="setFilter('speech',this)">Speech</button>
-    <button class="tag-btn" onclick="setFilter('announcement',this)">Announce</button>
-    <button class="tag-btn" onclick="setFilter('interview',this)">Interview</button>
-    <button class="tag-btn" onclick="setFilter('press',this)">Press</button>
+    <button class="tag-btn" onclick="setFilter('politics',this)">Politics</button>
+    <button class="tag-btn" onclick="setFilter('economy',this)">Economy</button>
+    <button class="tag-btn" onclick="setFilter('world',this)">EU &amp; World</button>
+    <button class="tag-btn" onclick="setFilter('justice',this)">Justice</button>
+    <button class="tag-btn" onclick="setFilter('services',this)">Public services</button>
     <button class="tag-btn" onclick="setFilter('youtube',this)">▶ YouTube</button>
-    <button class="tag-btn accent" onclick="setFilter('alerted',this)">⚑ Alerts</button>
   </div>
 
   <div class="toolbar-right">
@@ -1024,15 +985,12 @@ const CORS_PROXIES = [
   'https://api.codetabs.com/v1/proxy?quest=',
 ];
 
+const MAX_PER_CHANNEL = 5; // newest videos kept from each YouTube channel
+
 // Each source's host must also be listed in netlify/lib/allowed-fetch.js
 const SOURCES = [
   {
     name: 'Telex',
-    url: 'https://telex.hu/rss/magyarpeter',
-    lang: 'hu', filtered: false, type: 'news'
-  },
-  {
-    name: 'Telex (Belföldi)',
     url: 'https://telex.hu/rss/belfold',
     lang: 'hu', filtered: false, type: 'news'
   },
@@ -1088,37 +1046,75 @@ const SOURCES = [
     url: 'https://www.youtube.com/feeds/videos.xml?channel_id=UCnvLehvGPkEo51cDfJ_Chzw',
     lang: 'hu', filtered: false, type: 'youtube'
   },
-  {
-    name: 'RTL Hungary (YouTube)',
-    url: 'https://www.youtube.com/feeds/videos.xml?channel_id=UC43_giNs0A30TbvuV0nUxHw',
-    lang: 'hu', filtered: false, type: 'youtube'
-  },
 ];
 
-const KEYWORDS = [
-  'magyar péter','magyar peter','peter magyar','péter magyar',
-  'tisza párt','tisza party','tisza-párt',
-  'tisztelet és szabadság','tisztelet es szabadsag',
-];
+// ── RELEVANCE ────────────────────────────────────────────
+// Terms match from the start of a word, so Hungarian endings still count
+// ("Magyar Pétert"). A trailing "$" means the whole word must match.
+function termsRegex(terms) {
+  const parts = terms.map(t => t.endsWith('$') ? t.slice(0, -1) + '(?![\\p{L}\\p{N}])' : t);
+  return new RegExp('(?<![\\p{L}\\p{N}])(?:' + parts.join('|') + ')', 'iu');
+}
 
-// ── KEYWORD ALERTS ───────────────────────────────────────
-const ALERTS = [
-  { label: 'EU',          terms: ['eu','european union','európai unió','brussels','brüsszel','nato'],              color: '#1a5fa8' },
-  { label: 'Election',    terms: ['election','választás','vote','szavazás','campaign','kampány','ballot','poll'],  color: '#2a7a3a' },
-  { label: 'Court',       terms: ['court','bíróság','prosecution','ügyészség','trial','lawsuit','charges','per'],  color: '#8a3db0' },
-  { label: 'Immigration', terms: ['immigration','immigrant','migrant','bevándorlás','menekült','refugee','border','határ'], color: '#b85a1b' },
-  { label: 'Corruption',  terms: ['corruption','korrupció','fraud','bribery','scandal','botrány'],                 color: '#a03030' },
-  { label: 'Economy',     terms: ['economy','gazdaság','inflation','infláció','gdp','budget','cost of living'],    color: '#4a7a1a' },
-];
+// Always relevant. Ministers are listed by full name — update after a reshuffle.
+const CORE_TERMS = termsRegex([
+  'magyar péter', 'magyar peter', 'péter magyar', 'peter magyar',
+  'tisza[- ](?:párt|party|kormány|government|frakció|képviselő|miniszter|politikus)',
+  'tisztelet és szabadság', 'tisztelet es szabadsag',
+  'magyar kormány', 'magyar miniszterelnök', 'kormányszóvivő', 'miniszterelnökség',
+  'kapitány istván', 'kármán andrás', 'orbán anita', 'ruszin-szendi',
+  'hegedűs zsolt', 'gajdos lászló', 'bóna szabolcs', 'tarr zoltán',
+]);
 
-function getAlerts(text) {
-  const t = text.toLowerCase();
-  return ALERTS.filter(a => a.terms.some(term => t.includes(term)));
+// English outlets cover many countries: needs Hungary plus a political word
+const HUNGARY_TERMS  = termsRegex(['hungary', 'hungarian']);
+const POLITICS_TERMS = termsRegex([
+  'government', 'prime minister', 'pm$', 'minister', 'parliament', 'election', 'opposition', 'orbán', 'orban$', 'fidesz',
+]);
+
+function isRelevant(item, lang) {
+  const text = (item.title || '') + ' ' + (item.description || '');
+  return CORE_TERMS.test(text)
+    || (lang === 'en' && HUNGARY_TERMS.test(text) && POLITICS_TERMS.test(text));
+}
+
+function limitItems(items, max) {
+  return [...items].sort((a, b) => new Date(b.pubDate) - new Date(a.pubDate)).slice(0, max);
+}
+
+// ── TOPICS ───────────────────────────────────────────────
+const TOPICS = [
+  { id: 'economy', label: 'Economy', match: termsRegex([
+    'gazdaság', 'infláció', 'költségvetés', 'pénzügy', 'forint', 'euró$', 'eurót$', 'euróra$', 'adó$', 'adót$', 'adók', 'beruház', 'befektet', 'vám$', 'vámot$', 'vámok', 'munkahely',
+    'econom', 'inflation', 'budget$', 'budgets$', 'finance', 'financing', 'gdp$', 'tax$', 'taxes$', 'tariff', 'investment', 'wage', 'cost of living',
+  ]) },
+  { id: 'world', label: 'EU & World', match: termsRegex([
+    'eu$', 'európai unió', 'európai bizottság', 'európai parlament', 'uniós', 'brüsszel', 'nato$', 'külpolitik', 'külügy', 'ukraj', 'ukrán', 'orosz', 'határ$', 'menekült', 'bevándorl',
+    'european union', 'european commission', 'european parliament', 'brussels', 'foreign minister', 'foreign policy', 'ukrain', 'russia', 'kremlin', 'migrant', 'migration', 'immigra', 'refugee', 'border$', 'borders$',
+  ]) },
+  { id: 'justice', label: 'Justice', match: termsRegex([
+    'bíróság', 'ügyész', 'ítélet', 'börtön', 'letartóztat', 'nyomoz', 'rendőr', 'vádat$', 'vádemel', 'korrup', 'csalás', 'feljelent', 'gyilkos', 'gyermekgyilkos', 'gyerekgyilkos',
+    'court$', 'courts$', 'prosecut', 'trial$', 'lawsuit', 'prison', 'arrest', 'charged$', 'corrupt', 'fraud', 'bribe', 'police', 'murder', 'killing$',
+  ]) },
+  { id: 'services', label: 'Public services', match: termsRegex([
+    'kórház', 'egészségügy', 'iskol', 'oktatás', 'tanár', 'pedagógus', 'nyugdíj', 'lakhatás', 'vasút', 'családi pótlék',
+    'hospital', 'healthcare', 'health care', 'school', 'education', 'teacher', 'pension', 'housing', 'railway',
+  ]) },
+];
+const DEFAULT_TOPIC = { id: 'politics', label: 'Politics' };
+
+function getTopics(text) {
+  const found = TOPICS.filter(t => t.match.test(text));
+  return found.length ? found : [DEFAULT_TOPIC];
+}
+
+function itemTopics(item) {
+  return getTopics(item.origTitle + ' ' + item.origSummary);
 }
 
 // ── CACHE ────────────────────────────────────────────────
-const CACHE_KEY    = 'tisza_digest_items_v7';
-const CACHE_TS_KEY = 'tisza_digest_ts_v7';
+const CACHE_KEY    = 'tisza_digest_items_v8';
+const CACHE_TS_KEY = 'tisza_digest_ts_v8';
 const CACHE_TTL    = 60 * 60 * 1000; // 1 hour
 
 function saveToCache() {
@@ -1357,18 +1353,14 @@ async function fetchSource(source) {
     try {
       const res = await attempt();
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      return parseRSSText(await res.text(), source);
+      const items = parseRSSText(await res.text(), source);
+      return source.type === 'youtube' ? limitItems(items, MAX_PER_CHANNEL) : items;
     } catch(e) {
       lastErr = e;
       console.warn(`[${source.name}]`, e.message);
     }
   }
   throw lastErr;
-}
-
-function isRelevant(item) {
-  const text = ((item.title || '') + ' ' + (item.description || '')).toLowerCase();
-  return KEYWORDS.some(kw => text.includes(kw));
 }
 
 function parseRSSText(xmlText, source) {
@@ -1385,7 +1377,7 @@ function parseRSSText(xmlText, source) {
         if (source.filtered) return true;
         const title = el.querySelector('title')?.textContent || '';
         const desc  = el.querySelector('description')?.textContent || '';
-        return isRelevant({ title, description: desc });
+        return isRelevant({ title, description: desc }, source.lang);
       })
       .map(el => {
         const videoId = el.querySelector('videoId')?.textContent || '';
@@ -1410,7 +1402,7 @@ function parseRSSText(xmlText, source) {
       if (source.filtered) return true;
       const title = el.querySelector('title')?.textContent || '';
       const desc  = el.querySelector('description')?.textContent || '';
-      return isRelevant({ title, description: desc });
+      return isRelevant({ title, description: desc }, source.lang);
     })
     .map(el => {
       let link = '';
@@ -1434,14 +1426,12 @@ function processItem(item, source) {
   const rawTitle = stripHtml(item.title || '').trim();
   const rawDesc  = stripHtml(item.description || item.content || '').trim().slice(0, 500);
   const pub      = item.pubDate || new Date().toISOString();
-  const type     = classifyType(rawTitle + ' ' + rawDesc);
   const needsTr  = source.lang === 'hu';
 
   const kp = extractKeyPoints(rawDesc);
   return applySavedTranslation({
     title:          rawTitle || '(no title)',
     summary:        rawDesc  || '(no summary)',
-    type,
     source:         source.name,
     sourceType:     source.type || 'news',
     pubDate:        pub,
@@ -1574,16 +1564,7 @@ async function translateAll(silent = false) {
   btn.disabled = false;
 }
 
-// ── CLASSIFY / EXTRACT ───────────────────────────────────
-function classifyType(text) {
-  const t = text.toLowerCase();
-  if (/speech|spoke|address|szólt|beszéd|felszólal/.test(t))         return 'speech';
-  if (/press conference|sajtótájékoztató|statement|said|declared/.test(t)) return 'press';
-  if (/interview|nyilatkozat|interjú/.test(t))                        return 'interview';
-  if (/announce|bejelent|launch|new|program|plan/.test(t))            return 'announcement';
-  return 'other';
-}
-
+// ── EXTRACT ───────────────────────────────────
 function extractKeyPoints(text) {
   if (!text || text.length < 60) return [];
   const sentences = text.split(/[.!?]+/).map(s => s.trim()).filter(s => s.length > 20 && s.length < 180);
@@ -1599,10 +1580,8 @@ function renderFeed() {
     items = allItems;
   } else if (activeFilter === 'youtube') {
     items = allItems.filter(i => i.sourceType === 'youtube');
-  } else if (activeFilter === 'alerted') {
-    items = allItems.filter(i => getAlerts(i.title + ' ' + i.summary).length > 0);
   } else {
-    items = allItems.filter(i => i.type === activeFilter && i.sourceType !== 'youtube');
+    items = allItems.filter(i => itemTopics(i).some(t => t.id === activeFilter));
   }
 
   if (!items.length) {
@@ -1621,13 +1600,7 @@ function renderFeed() {
       lastDate = item.dateLabel;
     }
 
-    const alerts = getAlerts(item.title + ' ' + item.summary);
-    const alertBadgesHtml = alerts.length
-      ? `<div class="alert-badges">${alerts.map(a =>
-          `<span class="alert-badge" style="color:${a.color};border-color:${a.color};background:${a.color}18">⚑ ${a.label}</span>`
-        ).join('')}</div>` : '';
-    const alertStyle = alerts.length ? `style="--alert-color:${alerts[0].color}"` : '';
-    const alertClass = alerts.length ? ' has-alert' : '';
+    const topics = itemTopics(item);
 
     // Use whichever language the card is currently showing — fall back to title/summary for safety
     const displayTitle   = item.showingTranslation ? item.transTitle   : (item.origTitle   || item.title);
@@ -1669,7 +1642,7 @@ function renderFeed() {
 
     const bodyContent = `
       <div class="card-meta">
-        <span class="card-type ${item.type}">${item.type}</span>
+        ${topics.map(t => `<span class="card-type topic-${t.id}">${escHtml(t.label)}</span>`).join('')}
         ${ytBadge}
         <span class="card-source">${escHtml(item.source)}</span>
         ${huFlag}
@@ -1678,11 +1651,10 @@ function renderFeed() {
       <h2 class="card-title">${escHtml(displayTitle)}</h2>
       <p class="card-summary">${escHtml(displaySummary)}</p>
       ${kp}
-      ${alertBadgesHtml}
       <div class="card-footer">${link}${transBtn}</div>`;
 
     html += `
-    <article class="card ${item.type}${alertClass}" data-card="${idx}" ${alertStyle}>
+    <article class="card topic-${topics[0].id}" data-card="${idx}">
       ${isYT && item.thumb
         ? `<div class="card-with-thumb"><img class="card-thumb" src="${escHtml(item.thumb)}" alt="" loading="lazy" onerror="this.style.display='none'"><div class="card-body">${bodyContent}</div></div>`
         : bodyContent}
@@ -1938,6 +1910,7 @@ applyReaderDark();
     Not affiliated with any political party or organisation.
   </p>
   <button type="button" class="consent-link" id="analyticsToggle">Google Analytics cookies are off · turn on</button>
+  <p style="margin-bottom:1.25rem;font-size:12px;"><a href="/privacy.html" style="color:var(--muted);">Privacy</a></p>
   <p style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:0.12em;color:#6b6560;text-transform:uppercase;">
     Built by
     <a href="https://www.whitebridgemarine.com" target="_blank" rel="noopener"
@@ -1948,7 +1921,7 @@ applyReaderDark();
 </footer>
 
 <section class="consent-banner" id="consentBanner" aria-label="Analytics consent" hidden>
-  <p>May we use Google Analytics to see how the site is used? It sets cookies and sends usage data to Google. The site works the same either way.</p>
+  <p>May we use Google Analytics to see how the site is used? It sets cookies and sends usage data to Google. The site works the same either way. <a href="/privacy.html">Privacy</a></p>
   <div class="consent-actions">
     <button type="button" class="site-dark-btn" id="consentDecline">Decline</button>
     <button type="button" class="site-dark-btn" id="consentAccept">Accept</button>
