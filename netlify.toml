@@ -1,12 +1,11 @@
 [build]
-  publish = "."
+  publish = "public"
+
+[build.environment]
+  NODE_VERSION = "22"
 
 [functions]
   directory = "netlify/functions"
-  node_bundler = "esbuild"
-
-[context.production.environment]
-  NODE_VERSION = "20"
 
 [[headers]]
   for = "/*"
