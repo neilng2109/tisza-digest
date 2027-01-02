@@ -376,6 +376,15 @@
   .card-original { position: relative; z-index: 1; font-size: 12px; color: var(--muted); }
   .card-original summary { cursor: pointer; }
 
+  /* Laptops and PCs: wider cards, with larger text so lines stay readable */
+  @media (min-width: 1100px) {
+    .feed { max-width: 1160px; }
+    .card { padding: 1.5rem 1.75rem; gap: 1.75rem; }
+    .card-thumb { width: 240px; }
+    .card-title { font-size: 1.35rem; }
+    .card-summary { font-size: 15.5px; }
+  }
+
   /* ── EMPTY ── */
   .empty {
     text-align: center;
