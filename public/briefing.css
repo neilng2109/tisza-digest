@@ -49,7 +49,7 @@
   --paper-dark: #ddd8ce;
   --accent: #0099cc;
   --accent-light: rgba(136,232,255,0.15);
-  --muted: #6b6560;
+  --muted: #4f4a45;
   --rule: rgba(15,14,12,0.12);
   --font-display: 'Playfair Display', Georgia, serif;
   --font-body: 'IBM Plex Sans', sans-serif;
@@ -63,7 +63,7 @@ body.dark {
   --paper-dark: #1e2535;
   --accent: #88E8FF;
   --accent-light: rgba(136,232,255,0.12);
-  --muted: #7a8599;
+  --muted: #97a2b5;
   --rule: rgba(200,210,230,0.08);
 }
 
