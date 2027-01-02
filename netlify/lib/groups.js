@@ -12,7 +12,7 @@ Find the stories that report the same specific event, so the site can show them 
 
 Group stories only if a reader who has read one would say the others report the same news:
 - The same speech, statement, interview, decision, vote or incident, covered by different outlets or as article and video.
-- A roundup belongs with an event only if that event is its main subject.
+- A roundup belongs with an event only if that event is its main subject. A story about two people's speeches, or about several separate events, always stays on its own, even if one of them has a group.
 - Headlines for one speech can look very different: an outlet quotes a line from it, while the speaker's own video only names the occasion. Match them by speaker, occasion and time.
 
 Keep stories separate when:
