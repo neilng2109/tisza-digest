@@ -78,6 +78,7 @@ async function showReview(request, { store, now }) {
       ? "The draft hasn't arrived. There may have been no stories in the last 24 hours, or Claude couldn't be reached. You can try again below."
       : 'A new draft is being written. This usually takes about a minute, and the page refreshes by itself.'),
     query.has('saved') && !isWaiting && 'Saved.',
+    query.has('grouping') && 'Repeated stories are being grouped. Look at the homepage in about a minute.',
   ].filter(Boolean).map(note).join('');
   const refresh = isWaiting && !isLate ? '<meta http-equiv="refresh" content="10">' : '';
 
@@ -86,7 +87,9 @@ async function showReview(request, { store, now }) {
 ${isWaiting && !isLate ? '' : briefing ? editor(briefing) : '<p>There is no briefing for this day yet. Drafts are written at 17:45 Budapest time.</p>'}
 ${todayStatus === 'published' || (isWaiting && !isLate) ? '' : `<form method="post" action="/review">
   <button name="action" value="write">${todayStatus ? "Write today's draft again (replaces it)" : "Write today's draft now"}</button></form>`}
-${recent.length ? `<h2>Recent briefings</h2><ul>${recent.map(b => `<li><a href="/review?date=${b.date}">${longDate(b.date)}</a>: ${esc(b.headline)} (${STATUS[b.status]})</li>`).join('')}</ul>` : ''}`, { refresh });
+${recent.length ? `<h2>Recent briefings</h2><ul>${recent.map(b => `<li><a href="/review?date=${b.date}">${longDate(b.date)}</a>: ${esc(b.headline)} (${STATUS[b.status]})</li>`).join('')}</ul>` : ''}
+<h2>Homepage</h2><p>Repeated stories are grouped by themselves after each news update.</p>
+<form method="post" action="/review"><button name="action" value="group">Group repeated stories again</button></form>`, { refresh });
 }
 
 const clean = (value, max) => String(value ?? '').replace(/\s+/g, ' ').trim().slice(0, max);
@@ -125,7 +128,7 @@ async function applyEdit(form, action, { store, now }) {
 }
 
 export async function handleReview(request, options) {
-  const { store, password, now, startDraft } = options;
+  const { store, password, now, startDraft, startGrouping } = options;
   if (!isUsable(password)) return page(note(`Review is switched off. Set BRIEFING_PASSWORD in Netlify to at least ${MIN_PASSWORD} characters, then release the site again.`), { status: 503 });
 
   const signedIn = isSignedIn(request, password, now);
@@ -148,6 +151,10 @@ export async function handleReview(request, options) {
     if ((await store.get(budapestDate(now)))?.status === 'published') return problem("Today's briefing is already published.", 409);
     await startDraft();
     return redirect(`/review?since=${now.getTime()}`);
+  }
+  if (action === 'group') {
+    await startGrouping();
+    return redirect('/review?grouping');
   }
   return ['publish', 'save', 'discard', 'withdraw'].includes(action) ? applyEdit(form, action, { store, now }) : problem('Unknown action.', 400);
 }
